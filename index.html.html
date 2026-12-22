@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тіс эмалін қорға — Тіс эрозиясы</title>
+<style>
+:root{--w:#fff;--ice:#eaf7fb;--sky:#cfeef7;--blue:#1b6fb8;--navy:#0d3b66;--green:#2fae8a;--red:#e0555a;--ink:#173048;--mut:#5b7287;--r:20px;--sh:0 10px 30px rgba(13,59,102,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--w);line-height:1.65;padding-top:env(safe-area-inset-top,0)}
+h1,h2,h3{color:var(--navy);line-height:1.2}
+section{padding:84px 20px}
+.wrap{max-width:1080px;margin:0 auto}
+.alt{background:var(--ice)}
+.sec-t{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:10px}
+.sec-s{color:var(--mut);max-width:640px;margin-bottom:36px}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--sky);padding-top:env(safe-area-inset-top,0)}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 20px}
+.logo{font-weight:800;color:var(--navy);display:flex;gap:8px;align-items:center;text-decoration:none}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav a.l{display:block;padding:8px 13px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:.94rem;font-weight:600;transition:.25s}
+.nav a.l:hover,.nav a.l.on{background:var(--blue);color:#fff}
+#burger{display:none;background:none;border:0;font-size:1.7rem;color:var(--navy);cursor:pointer}
+@media(max-width:900px){#burger{display:block}.nav ul{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:10px 20px 18px;border-bottom:1px solid var(--sky);max-height:0;overflow:hidden;opacity:0;pointer-events:none;transition:.3s}.nav ul.open{max-height:420px;opacity:1;pointer-events:auto}}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;padding:14px 28px;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--green));color:#fff;text-decoration:none;box-shadow:0 8px 22px rgba(27,111,184,.3);transition:.25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+#home{padding-top:130px;background:radial-gradient(circle at 80% 20%,var(--sky),transparent 55%),linear-gradient(#fff,var(--ice))}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);margin-bottom:16px}
+.hero p{color:var(--mut);margin-bottom:14px;max-width:520px}
+.note{background:#fff;border-left:4px solid var(--green);padding:12px 16px;border-radius:12px;box-shadow:var(--sh);margin:18px 0 26px;font-size:.95rem}
+.tooth{width:100%;max-width:380px;margin:auto;display:block;animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border-radius:var(--r);padding:26px;box-shadow:var(--sh);border:1px solid var(--sky);transition:.3s}
+.card:hover{transform:translateY(-5px)}
+.card .ic{font-size:2rem;margin-bottom:10px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p,.card li{color:var(--mut);font-size:.96rem}
+.card ul{padding-left:18px}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:26px}
+.stage{padding:18px;border-radius:16px;color:#fff;font-size:.93rem}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.tick{display:flex;gap:12px;background:#fff;padding:16px 20px;border-radius:16px;box-shadow:var(--sh);border:1px solid var(--sky);align-items:flex-start}
+.tick b{color:var(--green);font-size:1.3rem}
+/* diary */
+.diary{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+@media(max-width:800px){.diary{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:26px;box-shadow:var(--sh);border:1px solid var(--sky)}
+.date{color:var(--blue);font-weight:700;margin-bottom:14px}
+.chk{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;cursor:pointer;margin-bottom:8px;background:var(--ice);transition:.2s;user-select:none}
+.chk input{width:22px;height:22px;accent-color:var(--green);flex:none}
+.chk.d{background:#dff5ec;text-decoration:line-through;color:var(--mut)}
+.ring{position:relative;width:170px;height:170px;margin:0 auto 14px}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+#rg{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring .pc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.1rem;font-weight:800;color:var(--navy)}
+.msg{text-align:center;color:var(--mut);margin-bottom:14px;min-height:26px}
+.bars{display:flex;gap:8px;align-items:flex-end;height:110px;margin:14px 0 6px}
+.bar{flex:1;background:var(--sky);border-radius:8px 8px 0 0;position:relative;min-height:4px;transition:height .5s}
+.bar.f{background:var(--green)}
+.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:.7rem;color:var(--mut);white-space:nowrap}
+.hist{margin-top:34px;font-size:.88rem;color:var(--mut)}
+/* quiz & game */
+.qbar{height:8px;background:var(--sky);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:.4s}
+.opt{display:block;width:100%;text-align:left;font:inherit;padding:14px 18px;margin-bottom:10px;border-radius:14px;border:2px solid var(--sky);background:#fff;cursor:pointer;color:var(--ink);transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--ice)}
+.opt.ok{border-color:var(--green);background:#dff5ec}
+.opt.no{border-color:var(--red);background:#fde8e8}
+.exp{margin:12px 0;padding:12px 16px;background:var(--ice);border-radius:12px;font-size:.93rem;display:none}
+.res{text-align:center}
+.big{font-size:3.2rem;font-weight:800;color:var(--blue)}
+.stat3{display:flex;justify-content:center;gap:22px;margin:14px 0;flex-wrap:wrap}
+.stat3 div{background:var(--ice);padding:12px 20px;border-radius:14px}
+.food{text-align:center;padding:30px 10px}
+.food .em{font-size:5rem;animation:pop .4s}
+@keyframes pop{from{transform:scale(.5)}}
+.food h3{font-size:1.6rem;margin:6px 0 18px}
+.two{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.two button{flex:1;min-width:140px}
+.bad{background:linear-gradient(135deg,#e0555a,#f08a5d)!important;box-shadow:none!important}
+.hud{display:flex;justify-content:space-between;font-weight:700;color:var(--navy);margin-bottom:10px}
+footer{background:var(--navy);color:#cfe3f3;padding:56px 20px 30px}
+footer h3{color:#fff;margin-bottom:10px}
+footer ul{padding-left:18px;font-size:.9rem}
+footer .grid{margin-bottom:26px}
+footer small{display:block;text-align:center;opacity:.7;border-top:1px solid rgba(255,255,255,.15);padding-top:18px}
+#top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0));width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:var(--sh);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+#top.show{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#home">🦷 ЭмальҚорғау</a>
+<button id="burger" aria-label="Мәзір">☰</button>
+<ul id="menu">
+<li><a class="l" href="#home">Басты бет</a></li>
+<li><a class="l" href="#erosion">Тіс эрозиясы</a></li>
+<li><a class="l" href="#causes">Себептері</a></li>
+<li><a class="l" href="#prevent">Алдын алу</a></li>
+<li><a class="l" href="#diary">Күнделікті бақылау</a></li>
+<li><a class="l" href="#quiz">Мини тест</a></li>
+<li><a class="l" href="#game">Ойын</a></li>
+</ul></div></header>
+
+<section id="home"><div class="wrap hero">
+<div>
+<h1>Тіс эмалін қорға — күлкіңді сақта!</h1>
+<p>Тіс эрозиясы — бактериясыз, тек қышқыл әсерінен тіс қатты тіндерінің біртіндеп жойылуы. Ол ауырмай басталады, сондықтан көп адам оны кеш байқайды.</p>
+<div class="note">Эмаль өздігінен қалпына келмейді, сондықтан алдын алу емнен әлдеқайда маңызды.</div>
+<a class="btn" href="#erosion">Зерттеуді бастау</a>
+</div>
+<svg class="tooth" viewBox="0 0 300 340" role="img" aria-label="Тіс эмалінің қималы иллюстрациясы">
+<defs><linearGradient id="e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bfe6f3"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7c1"/><stop offset="1" stop-color="#e8cf95"/></linearGradient></defs>
+<ellipse cx="150" cy="325" rx="80" ry="9" fill="#1b6fb8" opacity=".12"/>
+<path d="M70 70C70 30 120 25 150 45C180 25 230 30 230 70C230 120 215 150 210 200C205 260 200 310 178 310C160 310 160 240 150 240C140 240 140 310 122 310C100 310 95 260 90 200C85 150 70 120 70 70Z" fill="url(#e)" stroke="#1b6fb8" stroke-width="4"/>
+<path d="M92 80C92 55 125 52 150 68C175 52 208 55 208 80C208 120 196 150 192 200C188 245 186 285 176 285C166 285 165 225 150 225C135 225 134 285 124 285C114 285 112 245 108 200C104 150 92 120 92 80Z" fill="url(#d)"/>
+<path d="M130 120C130 100 170 100 170 120C170 160 160 200 150 200C140 200 130 160 130 120Z" fill="#f4a9ab" opacity=".8"/>
+<circle cx="115" cy="75" r="9" fill="#fff" opacity=".9"/><circle cx="190" cy="62" r="5" fill="#fff" opacity=".8"/>
+<text x="238" y="52" font-size="13" fill="#0d3b66" font-weight="700">Эмаль</text>
+<text x="104" y="160" font-size="12" fill="#7a5b10" font-weight="700">Дентин</text>
+<text x="150" y="150" font-size="11" fill="#a3262b" text-anchor="middle" font-weight="700">Пульпа</text>
+</svg>
+</div></section>
+
+<section id="erosion" class="alt"><div class="wrap">
+<h2 class="sec-t rv">Тіс эрозиясы деген не?</h2>
+<p class="sec-s rv">Қарапайым тілмен: тіс қорғаныш қабатын қышқыл «ерітіп» жібереді.</p>
+<div class="grid">
+<div class="card rv"><div class="ic">🛡️</div><h3>Тіс эмалі</h3><p>Тіс тәжін жабатын ең қатты ұлпа. Құрамының шамамен 96%-ы гидроксиапатит минералы. Жасушасы жоқ, сондықтан зақымдалса өздігінен жаңармайды.</p></div>
+<div class="card rv"><div class="ic">🍋</div><h3>Эрозия</h3><p>Қышқылдың әсерінен тіс қатты тіндерінің бактерияның қатысынсыз жоғалуы. Кариестен айырмашылығы — ол бактериялардан емес, химиялық қышқылдан болады.</p></div>
+<div class="card rv"><div class="ic">⚗️</div><h3>Даму механизмі</h3><p>Ауыздағы рН шамамен 5,5-тен төмен түскенде эмальдан кальций мен фосфат иондары ерітіндіге өтеді. Қышқылдың әсері жиі қайталанса, сілекей қалпына келтіріп үлгермейді.</p></div>
+</div>
+<div class="grid" style="margin-top:20px">
+<div class="card rv"><div class="ic">🔍</div><h3>Негізгі белгілері</h3><ul><li>Тістің салқынға, ыстыққа, тәттіге сезімталдығы</li><li>Тіс бетінің тегістелуі, жылтырауы</li><li>Тістің шеттерінің жұқарып, мөлдір болуы</li><li>Тістің сарғаюы (дентин көрінеді)</li><li>Тістің шеттерінде ұсақ сынықтар</li></ul></div>
+<div class="card rv"><div class="ic">😬</div><h3>Тіс денсаулығына әсері</h3><ul><li>Сезімталдық пен ауырсыну артады</li><li>Тістің пішіні мен өлшемі өзгереді</li><li>Кариес қаупі өседі</li><li>Емдеу (пломба, коронка) қажет болады</li></ul></div>
+</div>
+<div class="stages">
+<div class="stage rv" style="background:#2fae8a"><b>1-кезең</b><br>Эмаль беті жұмсарады, көзге байқалмайды.</div>
+<div class="stage rv" style="background:#1b6fb8"><b>2-кезең</b><br>Эмаль жұқарады, тіс жылтыр және сезімтал болады.</div>
+<div class="stage rv" style="background:#e08a3c"><b>3-кезең</b><br>Дентин ашылып, тіс сарғайып, ауырсыну күшейеді.</div>
+</div>
+</div></section>
+
+<section id="causes"><div class="wrap">
+<h2 class="sec-t rv">Эрозияның себептері</h2>
+<p class="sec-s rv">Себептер сыртқы (тамақ, сусын) және ішкі (асқазан қышқылы) болып бөлінеді.</p>
+<div class="grid">
+<div class="card rv"><div class="ic">🥤</div><h3>Газдалған сусындар</h3><p>Құрамында фосфор және лимон қышқылы бар, рН көбіне 2,5–3,5. Әр ұрттаған сайын тіс қышқылмен жанасады.</p></div>
+<div class="card rv"><div class="ic">🍊</div><h3>Қышқыл жеміс, шырын</h3><p>Лимон, грейпфрут, апельсин шырындары мен жемістерін күн сайын көп тұтыну эмальді жұқартады.</p></div>
+<div class="card rv"><div class="ic">🔥</div><h3>Асқазан қышқылы</h3><p>Құсу немесе жиі лоқсу кезінде асқазан қышқылы (HCl) ауыз қуысына түсіп, тісті зақымдайды. Мұндайда дәрігерге қаралған жөн.</p></div>
+<div class="card rv"><div class="ic">😮‍💨</div><h3>Рефлюкс (ГЭРД)</h3><p>Асқазан құрамының өңешке және ауызға көтерілуі. Көбіне тістің ішкі, таңдай жағы зақымданады.</p></div>
+<div class="card rv"><div class="ic">🍽️</div><h3>Тамақтану әдеттері</h3><p>Қышқыл тағамды күні бойы аздап жеу, ұрттап ішу, түнде қышқыл сусын ішу сілекейге қалпына келуге мүмкіндік бермейді.</p></div>
+<div class="card rv"><div class="ic">🧪</div><h3>Минералдардың жоғалуы</h3><p>Қышқыл ортада кальций мен фосфат эмальден шығады. Қайталанған демінерализация эмальдің қатаюын төмендетіп, ақырында жоғалтады.</p></div>
+</div></div></section>
+
+<section id="prevent" class="alt"><div class="wrap">
+<h2 class="sec-t rv">Алдын алу жолдары</h2>
+<p class="sec-s rv">Бұл қарапайым әдеттер эмальді жылдар бойы сақтайды.</p>
+<div class="grid">
+<div class="tick rv"><b>✔</b><div><b style="color:var(--navy)">Күніне 2 рет тазалау</b><br>Фторлы тіс пастасымен 2 минут. Фтор эмальді қышқылға төзімді етеді.</div></div>
+<div class="tick rv"><b>✔</b><div><b style="color:var(--navy)">Қышқыл сусынды шектеу</b><br>Газдалған, энергетикалық сусындарды сирек және асханада ішіңіз. Түтікше пайдалану тістің жанасуын азайтады.</div></div>
+<div class="tick rv"><b>✔</b><div><b style="color:var(--navy)">Су көп ішу</b><br>Су сілекей бөлінуін қолдап, қышқылды сұйылтады.</div></div>
+<div class="tick rv"><b>✔</b><div><b style="color:var(--navy)">Аузыңызды сумен шайыңыз</b><br>Қышқыл тағамнан кейін таза сумен шайсаңыз, рН қалпына келеді.</div></div>
+<div class="tick rv"><b>✔</b><div><b style="color:var(--navy)">Бірден тазаламаңыз</b><br>Қышқылдан жұмсарған эмальді щеткамен тазаласаңыз, оны үйкеп жоясыз. Кемінде 30–60 минут күтіңіз.</div></div>
+<div class="tick rv"><b>✔</b><div><b style="color:var(--navy)">Стоматологқа қаралу</b><br>Жылына кемінде 1–2 рет тексеріңіз. Рефлюкс болса, гастроэнтерологқа да барыңыз.</div></div>
+</div></div></section>
+
+<section id="diary"><div class="wrap">
+<h2 class="sec-t rv">Күнделікті тіс күтімін бақылау</h2>
+<p class="sec-s rv">Бүгін орындаған әрекеттеріңізді белгілеңіз. Деректер осы браузерде сақталады.</p>
+<div class="diary rv">
+<div class="panel">
+<div class="date" id="dt"></div>
+<div id="tasks"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+<button class="btn" id="finish">Күнді аяқтау</button>
+<button class="btn o" id="reset">Тазарту</button></div>
+</div>
+<div class="panel">
+<div class="ring"><svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="74" stroke="#cfeef7"/><circle id="rg" cx="85" cy="85" r="74" stroke-dasharray="465" stroke-dashoffset="465"/></svg><div class="pc" id="pc">0%</div></div>
+<div class="msg" id="pm"></div>
+<b style="color:var(--navy)">Соңғы 7 күн</b>
+<div class="bars" id="bars"></div>
+<div class="hist" id="hist"></div>
+</div></div>
+</div></section>
+
+<section id="quiz" class="alt"><div class="wrap" style="max-width:720px">
+<h2 class="sec-t rv">Мини тест</h2>
+<p class="sec-s rv">10 сұрақ, әрқайсысында бір дұрыс жауап.</p>
+<div class="panel" id="qbox"></div>
+</div></section>
+
+<section id="game"><div class="wrap" style="max-width:720px">
+<h2 class="sec-t rv">Ойын: «Эмаль қорғаушысы»</h2>
+<p class="sec-s rv">Тағам немесе сусынды көріңіз де, оның эмальге зиянды екенін анықтаңыз. Дұрыс жауапқа +10 ұпай.</p>
+<div class="panel" id="gbox"></div>
+</div></section>
+
+<footer><div class="wrap">
+<div class="grid">
+<div><h3>Автор туралы</h3><p style="font-size:.92rem">Бұл — стоматология пәні бойынша оқу жобасы. Автор: [Аты-жөніңізді жазыңыз], [университет, топ]. Жетекші: [жетекші аты].</p></div>
+<div><h3>Пайдаланылған әдебиеттер</h3><ul>
+<li>Lussi A., Carvalho T.S. Erosive tooth wear: a multifactorial condition of growing concern. Monogr Oral Sci, 2014.</li>
+<li>Barbour M.E., Lussi A. Erosion in relation to nutrition and the environment. Monogr Oral Sci, 2014.</li>
+<li>Дүниежүзілік денсаулық сақтау ұйымы (ДДСҰ): Oral health — who.int</li>
+<li>American Dental Association: MouthHealthy.org</li>
+<li>NHS: Tooth erosion — nhs.uk</li></ul></div>
+<div><h3>Ескерту</h3><p style="font-size:.92rem">Сайт тек ақпараттық мақсатта жасалған және стоматолог кеңесін алмастырмайды.</p></div>
+</div>
+<small>© 2026 Тіс эмалін қорға. Оқу жобасы.</small></div></footer>
+<button id="top" aria-label="Жоғарыға оралу">↑</button>
+
+<script>
+const $=s=>document.querySelector(s);
+/* storage */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* nav */
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+const secs=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('a.l')];
+addEventListener('scroll',()=>{
+ $('#top').classList.toggle('show',scrollY>500);
+ let cur=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});
+ links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+cur));
+},{passive:true});
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* diary */
+const T=["Бүгін тісімді таңертең тазаладым.","Бүгін тісімді кешке тазаладым.","Бүгін қышқыл сусын ішпедім.","Бүгін жеткілікті су іштім.","Қышқыл тағамнан кейін аузымды сумен шайдым.","Тіс күтіміне көңіл бөлдім."];
+const aylar=["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
+const kun=["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"];
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let days=store.get('emal_days',{}),today=key(new Date());
+const fmt=k=>{const[d]=[new Date(k+'T00:00:00')];return d.getDate()+' '+aylar[d.getMonth()]};
+function cur(){return days[today]||(days[today]={c:T.map(()=>false),done:false})}
+function pct(r){return Math.round(r.c.filter(Boolean).length/T.length*100)}
+function render(){
+ const n=new Date();today=key(n);const r=cur();
+ $('#dt').textContent='📅 Бүгін: '+n.getFullYear()+' жылғы '+n.getDate()+' '+aylar[n.getMonth()]+', '+kun[n.getDay()]+(r.done?' ✅ (күн аяқталды)':'');
+ $('#tasks').innerHTML='';
+ T.forEach((t,i)=>{const l=document.createElement('label');l.className='chk'+(r.c[i]?' d':'');
+  l.innerHTML='<input type="checkbox" '+(r.c[i]?'checked':'')+'><span>'+t+'</span>';
+  l.querySelector('input').onchange=e=>{r.c[i]=e.target.checked;r.done=false;store.set('emal_days',days);render()};
+  $('#tasks').appendChild(l)});
+ const p=pct(r);$('#pc').textContent=p+'%';$('#rg').style.strokeDashoffset=465*(1-p/100);
+ $('#pm').textContent=p==100?'Тамаша! Бүгін эмальді толық қорғадыңыз 🎉':p>=50?'Жақсы, жалғастыра беріңіз!':p>0?'Бастадыңыз, әрі қарай жалғастырыңыз.':'Бүгінгі тапсырмаларды белгілеңіз.';
+ const bars=$('#bars');bars.innerHTML='';let tot=0,cnt=0;
+ for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=key(d),v=days[k]?pct(days[k]):0;
+  const b=document.createElement('div');b.className='bar'+(v==100?' f':'');b.style.height=Math.max(4,v*1.1)+'px';b.title=fmt(k)+': '+v+'%';
+  b.innerHTML='<span>'+d.getDate()+'</span>';bars.appendChild(b)}
+ const done=Object.keys(days).filter(k=>days[k].done).sort();
+ done.forEach(k=>{tot+=pct(days[k]);cnt++});
+ $('#hist').innerHTML=cnt?'<b>Аяқталған күндер:</b> '+cnt+' · <b>Орташа нәтиже:</b> '+Math.round(tot/cnt)+'%<br>'+done.slice(-5).reverse().map(k=>fmt(k)+' — '+pct(days[k])+'%').join('<br>'):'Әзірге аяқталған күн жоқ. «Күнді аяқтау» батырмасын басыңыз.';
+}
+$('#finish').onclick=()=>{cur().done=true;store.set('emal_days',days);render();alert('Бүгінгі нәтиже сақталды: '+pct(cur())+'%')};
+$('#reset').onclick=()=>{if(confirm('Бүгінгі белгілерді тазалау керек пе?')){days[today]={c:T.map(()=>false),done:false};store.set('emal_days',days);render()}};
+render();
+setInterval(()=>{if(key(new Date())!==today)render()},60000);
+
+/* quiz */
+const Q=[
+["Тіс эмалінің негізгі минералы қандай?",["Гидроксиапатит","Коллаген","Кератин","Гипс"],0],
+["Тіс эрозиясы неден болады?",["Бактериялардан","Қышқылдың химиялық әсерінен","Витамин жетіспеуінен","Тек механикалық соққыдан"],1],
+["Эмальдың демінерализациясы шамамен қандай рН-та басталады?",["рН 7,0","рН 8,5","рН 5,5-тен төмен","рН 9,0"],2],
+["Төмендегілердің қайсысы эрозияға ең аз қауіпті?",["Газдалған сусын","Лимон шырыны","Энергетикалық сусын","Таза су"],3],
+["Қышқыл тағамнан кейін тісті тазалау үшін не істеген дұрыс?",["Бірден қатты щеткамен тазалау","Алдымен сумен шайып, кейін біраз күту","Ештеңе істемеу","Тек тіс жібін қолдану"],1],
+["Асқазан қышқылының ауызға түсуі қай ауруға тән?",["Гастроэзофагеалды рефлюкс (ГЭРД)","Ангина","Отит","Гайморит"],0],
+["Тіс пастасындағы қай элемент эмальді қышқылға төзімді етеді?",["Натрий","Фтор","Темір","Мыс"],1],
+["Эрозия кезінде тістің түсі неге сарғаяды?",["Эмаль жұқарып, дентин көрінеді","Тіске бояу жабысады","Пульпа өледі","Сілекей көбейеді"],0],
+["Эмаль жасушалары бар ма және ол өздігінен жаңара ала ма?",["Иә, толық жаңарады","Жоқ, жасушасы жоқ, жоғалған эмаль өздігінен қалпына келмейді","Тек балаларда жаңарады","Тек түнде жаңарады"],1],
+["Сілекейдің эрозиядағы рөлі қандай?",["Қышқылды бейтараптап, минералдарды қайтаруға көмектеседі","Эмальді жұмсартады","Ешқандай рөлі жоқ","Қышқылдықты арттырады"],0]
+];
+let qi=0,qs=0,ans=false;
+function qShow(){
+ const b=$('#qbox');
+ if(qi>=Q.length){const w=Q.length-qs,p=Math.round(qs/Q.length*100);
+  const t=p>=90?'Тамаша! Сіз эрозия туралы өте жақсы білесіз.':p>=70?'Жақсы нәтиже! Кейбір тақырыпты қайталаңыз.':p>=50?'Орташа нәтиже. Алдын алу бөлімін қайта оқыңыз.':'Тақырыпты қайта оқып шығып, тестті қайта тапсырыңыз.';
+  b.innerHTML='<div class="res"><div class="big">'+p+'%</div><div class="stat3"><div>✅ Дұрыс: <b>'+qs+'</b></div><div>❌ Қате: <b>'+w+'</b></div></div><p style="margin-bottom:18px">'+t+'</p><button class="btn" id="qr">Қайта тапсыру</button></div>';
+  $('#qr').onclick=()=>{qi=0;qs=0;qShow()};return}
+ const q=Q[qi];ans=false;
+ b.innerHTML='<div class="qbar"><i style="width:'+(qi/Q.length*100)+'%"></i></div><p style="color:var(--mut);margin-bottom:6px">Сұрақ '+(qi+1)+' / '+Q.length+'</p><h3 style="margin-bottom:16px">'+q[0]+'</h3><div id="ops"></div><div style="text-align:right;margin-top:10px"><button class="btn" id="qn" style="display:none">'+(qi==Q.length-1?'Нәтижені көру':'Келесі')+'</button></div>';
+ q[1].forEach((o,i)=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=o;
+  btn.onclick=()=>{if(ans)return;ans=true;if(i===q[2])qs++;
+   [...$('#ops').children].forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('ok');else if(j===i)x.classList.add('no')});
+   $('#qn').style.display='inline-block'};
+  $('#ops').appendChild(btn)});
+ $('#qn').onclick=()=>{qi++;qShow()};
+}
+qShow();
+
+/* game */
+const F=[
+["🥤","Газдалған сусын",1,"Құрамында қышқыл бар (рН ≈ 2,5–3,5), эмальді ерітеді."],
+["💧","Су",0,"Таза су эмальге зиян келтірмейді, қайта сілекейге көмектеседі."],
+["🍋","Лимон шырыны",1,"Өте қышқыл (рН ≈ 2), эмальді тез жұмсартады."],
+["🥛","Сүт",0,"Құрамындағы кальций тісті қорғайды, рН бейтарапқа жақын."],
+["⚡","Энергетикалық сусын",1,"Қышқыл мен қант көп, эрозия қаупі жоғары."],
+["🍊","Қышқыл жеміс шырыны",1,"Апельсин, грейпфрут шырындары қышқыл, эмальді жұқартады."],
+["🧀","Ірімшік",0,"Сілекей бөлуді арттырып, қышқылды бейтараптайды."],
+["🥕","Шикі сәбіз",0,"Шайнағанда сілекей көп бөлінеді, қышқылдығы жоқ."]
+];
+let gi=0,gs=0,order=[];
+function gStart(){order=[...F].sort(()=>Math.random()-.5);gi=0;gs=0;gShow()}
+function gShow(){
+ const b=$('#gbox');
+ if(gi>=order.length){const mx=order.length*10,p=Math.round(gs/mx*100);
+  b.innerHTML='<div class="res"><div class="big">'+gs+' / '+mx+'</div><p style="margin:10px 0 18px">'+(p==100?'Мінсіз! Сіз нағыз эмаль қорғаушысысыз 🏆':p>=70?'Жақсы! Эмальді қорғай аласыз 👍':'Тағы бір рет ойнап көріңіз, бөлімдерді қайталаңыз.')+'</p><button class="btn" id="gr">Қайта ойнау</button></div>';
+  $('#gr').onclick=gStart;return}
+ const f=order[gi];
+ b.innerHTML='<div class="hud"><span>Ұпай: '+gs+'</span><span>'+(gi+1)+' / '+order.length+'</span></div><div class="food"><div class="em">'+f[0]+'</div><h3>'+f[1]+'</h3><div class="two"><button class="btn bad" data-a="1">⚠️ Зиянды</button><button class="btn" data-a="0">✅ Қауіпсіз</button></div></div><div class="exp" id="ge"></div><div style="text-align:right"><button class="btn o" id="gn" style="display:none">Келесі</button></div>';
+ b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{
+  const ok=+x.dataset.a===f[2];if(ok)gs+=10;
+  b.querySelectorAll('[data-a]').forEach(y=>y.disabled=true);
+  const e=$('#ge');e.style.display='block';e.innerHTML=(ok?'✅ <b>Дұрыс! +10 ұпай.</b> ':'❌ <b>Қате.</b> ')+f[3];
+  $('#gn').style.display='inline-block'});
+ $('#gn')&&($('#gn').onclick=()=>{gi++;gShow()});
+}
+gStart();
+</script>
+</body>
+</html>
